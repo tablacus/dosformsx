@@ -5,7 +5,7 @@
                                 ;
                                 ;   似非DOS
                                 ;
-       0027                     VER_BCD EQU 00027H
+       0028                     VER_BCD EQU 00028H
                                 
        0005                     SYSTEM  EQU 00005H
        005C                     FCB1    EQU 0005CH
@@ -81,18 +81,18 @@
 00001C 011C CD7DF3          17      CALL    BDOS
                                 
 00001F 011F DD7C             9      LD  A,IXH
-000021 0121 32E703          13      LD  (OS_EXT),A
+000021 0121 321004          13      LD  (OS_EXT),A
 000024 0124 78               4      LD  A,B
 000025 0125 FE02             7      CP  2
 000027 0127 9F               4      SBC A,A
-000028 0128 32E603          13      LD  (ISDOS1),A
+000028 0128 320F04          13      LD  (ISDOS1),A
 00002B 012B 3818            12      JR  C,DOS1R
-00002D 012D 216903          10      LD  HL,N_SHELL  ;DOS2の場合はCOMMAND.COMの読み込みに
-000030 0130 118506          10      LD  DE,AT_COMMAND1+1    ;ファイルハンドルを用いるものに差し替え
+00002D 012D 219203          10      LD  HL,N_SHELL  ;DOS2の場合はCOMMAND.COMの読み込みに
+000030 0130 113707          10      LD  DE,AT_COMMAND1+1    ;ファイルハンドルを用いるものに差し替え
 000033 0133 010600          10      LD  BC,6        ;階層ディレクトリに対応の為
 000036 0136 EDB0                    LDIR
-000038 0138 216A07          10      LD  HL,AT_DOS2RELOAD
-00003B 013B 110007          10      LD  DE,AT_DOS1RELOAD
+000038 0138 219308          10      LD  HL,AT_DOS2RELOAD
+00003B 013B 112908          10      LD  DE,AT_DOS1RELOAD
 00003E 013E 013000          10      LD  BC,DOS2RELOAD_-DOS2RELOAD
 000041 0141 EDB0                    LDIR
 000043 0143 180C            12      JR  DOS2R
@@ -103,7 +103,7 @@
 00004B 014B 2001            12      JR  NZ,DOS1R1
 00004D 014D 3D               4      DEC A
        014E                     DOS1R1:
-00004E 014E 32E703          13      LD  (OS_EXT),A
+00004E 014E 321004          13      LD  (OS_EXT),A
        0151                     DOS2R:
 000051 0151 2A72F6          16      LD  HL,(MEMSIZ)
 000054 0154 2E00             7      LD  L,0
@@ -114,846 +114,968 @@
 00005F 015F 25               4      DEC H
 000060 0160 25               4      DEC H
 000061 0161 25               4      DEC H
-000062 0162 2E00             7      LD  L,0
-000064 0164 22E803          16      LD  (BASE),HL
-000067 0167 2E04             7      LD  L,4
-000069 0169 F9               6      LD  SP,HL
-00006A 016A EB               4      EX  DE,HL
-00006B 016B 21EA03          10      LD  HL,REAL
-00006E 016E 018003          10      LD  BC,MAIN_END-MAIN
-000071 0171 EDB0                    LDIR
+000062 0162 25               4      DEC H
+000063 0163 2E00             7      LD  L,0
+000065 0165 221104          16      LD  (BASE),HL
+000068 0168 2E04             7      LD  L,4
+00006A 016A F9               6      LD  SP,HL
+00006B 016B EB               4      EX  DE,HL
+00006C 016C 211304          10      LD  HL,REAL
+00006F 016F 018004          10      LD  BC,MAIN_END-MAIN
+000072 0172 EDB0                    LDIR
                                                 ;リロケータブル
-000073 0173 2AE803          16      LD  HL,(BASE)
-000076 0176 7C               4      LD  A,H
-000077 0177 010800          10      LD  BC,BDOS0_SWC
-00007A 017A 09              11      ADD HL,BC
-00007B 017B 86               7      ADD A,(HL)
-00007C 017C 77               7      LD  (HL),A
+000074 0174 2A1104          16      LD  HL,(BASE)
+000077 0177 7C               4      LD  A,H
+000078 0178 010800          10      LD  BC,BDOS0_SWC
+00007B 017B 09              11      ADD HL,BC
+00007C 017C 86               7      ADD A,(HL)
+00007D 017D 77               7      LD  (HL),A
                                 
-00007D 017D 2AE803          16      LD  HL,(BASE)
-000080 0180 7C               4      LD  A,H
-000081 0181 013D00          10      LD  BC,SYS09_SWC
-000084 0184 09              11      ADD HL,BC
-000085 0185 86               7      ADD A,(HL)
-000086 0186 77               7      LD  (HL),A
+00007E 017E 2A1104          16      LD  HL,(BASE)
+000081 0181 7C               4      LD  A,H
+000082 0182 013D00          10      LD  BC,SYS09_SWC
+000085 0185 09              11      ADD HL,BC
+000086 0186 86               7      ADD A,(HL)
+000087 0187 77               7      LD  (HL),A
                                 
-000087 0187 2AE803          16      LD  HL,(BASE)
-00008A 018A 7C               4      LD  A,H
-00008B 018B 010203          10      LD  BC,BOOT+2
-00008E 018E 09              11      ADD HL,BC
-00008F 018F 86               7      ADD A,(HL)
-000090 0190 77               7      LD  (HL),A
+000088 0188 2A1104          16      LD  HL,(BASE)
+00008B 018B 7C               4      LD  A,H
+00008C 018C 010204          10      LD  BC,BOOT+2
+00008F 018F 09              11      ADD HL,BC
+000090 0190 86               7      ADD A,(HL)
+000091 0191 77               7      LD  (HL),A
                                 
-000091 0191 2AE803          16      LD  HL,(BASE)
-000094 0194 7C               4      LD  A,H
-000095 0195 010503          10      LD  BC,WBOOT+2
-000098 0198 09              11      ADD HL,BC
-000099 0199 86               7      ADD A,(HL)
-00009A 019A 77               7      LD  (HL),A
+000092 0192 2A1104          16      LD  HL,(BASE)
+000095 0195 7C               4      LD  A,H
+000096 0196 010504          10      LD  BC,WBOOT+2
+000099 0199 09              11      ADD HL,BC
+00009A 019A 86               7      ADD A,(HL)
+00009B 019B 77               7      LD  (HL),A
                                 
-00009B 019B 2AE803          16      LD  HL,(BASE)
-00009E 019E 7C               4      LD  A,H
-00009F 019F 013D01          10      LD  BC,RDABS_SWC
-0000A2 01A2 09              11      ADD HL,BC
-0000A3 01A3 86               7      ADD A,(HL)
-0000A4 01A4 77               7      LD  (HL),A
+00009C 019C 2A1104          16      LD  HL,(BASE)
+00009F 019F 7C               4      LD  A,H
+0000A0 01A0 014B01          10      LD  BC,RDABS_SWC
+0000A3 01A3 09              11      ADD HL,BC
+0000A4 01A4 86               7      ADD A,(HL)
+0000A5 01A5 77               7      LD  (HL),A
                                 
-0000A5 01A5 2AE803          16      LD  HL,(BASE)
-0000A8 01A8 7C               4      LD  A,H
-0000A9 01A9 014201          10      LD  BC,WRABS_SWC
-0000AC 01AC 09              11      ADD HL,BC
-0000AD 01AD 86               7      ADD A,(HL)
-0000AE 01AE 77               7      LD  (HL),A
+0000A6 01A6 2A1104          16      LD  HL,(BASE)
+0000A9 01A9 7C               4      LD  A,H
+0000AA 01AA 015001          10      LD  BC,WRABS_SWC
+0000AD 01AD 09              11      ADD HL,BC
+0000AE 01AE 86               7      ADD A,(HL)
+0000AF 01AF 77               7      LD  (HL),A
                                 
-0000AF 01AF 2AE803          16      LD  HL,(BASE)
-0000B2 01B2 7C               4      LD  A,H
-0000B3 01B3 011D02          10      LD  BC,BDOS_EXEC_SWC1
-0000B6 01B6 09              11      ADD HL,BC
-0000B7 01B7 86               7      ADD A,(HL)
-0000B8 01B8 77               7      LD  (HL),A
+0000B0 01B0 2A1104          16      LD  HL,(BASE)
+0000B3 01B3 7C               4      LD  A,H
+0000B4 01B4 01A602          10      LD  BC,BDOS_EXEC_SWC1
+0000B7 01B7 09              11      ADD HL,BC
+0000B8 01B8 86               7      ADD A,(HL)
+0000B9 01B9 77               7      LD  (HL),A
                                 
-0000B9 01B9 2AE803          16      LD  HL,(BASE)
-0000BC 01BC 7C               4      LD  A,H
-0000BD 01BD 016902          10      LD  BC,BDOS_EXEC_SWC2
-0000C0 01C0 09              11      ADD HL,BC
-0000C1 01C1 86               7      ADD A,(HL)
-0000C2 01C2 77               7      LD  (HL),A
+0000BA 01BA 2A1104          16      LD  HL,(BASE)
+0000BD 01BD 7C               4      LD  A,H
+0000BE 01BE 01F202          10      LD  BC,BDOS_EXEC_SWC2
+0000C1 01C1 09              11      ADD HL,BC
+0000C2 01C2 86               7      ADD A,(HL)
+0000C3 01C3 77               7      LD  (HL),A
                                 
-0000C3 01C3 2AE803          16      LD  HL,(BASE)
-0000C6 01C6 7C               4      LD  A,H
-0000C7 01C7 012202          10      LD  BC,BUF512_SWC1
-0000CA 01CA 09              11      ADD HL,BC
-0000CB 01CB 86               7      ADD A,(HL)
-0000CC 01CC 77               7      LD  (HL),A
+0000C4 01C4 2A1104          16      LD  HL,(BASE)
+0000C7 01C7 7C               4      LD  A,H
+0000C8 01C8 01AB02          10      LD  BC,BUF512_SWC1
+0000CB 01CB 09              11      ADD HL,BC
+0000CC 01CC 86               7      ADD A,(HL)
+0000CD 01CD 77               7      LD  (HL),A
                                 
-0000CD 01CD 2AE803          16      LD  HL,(BASE)
-0000D0 01D0 7C               4      LD  A,H
-0000D1 01D1 014002          10      LD  BC,BUF512_SWC2
-0000D4 01D4 09              11      ADD HL,BC
-0000D5 01D5 86               7      ADD A,(HL)
-0000D6 01D6 77               7      LD  (HL),A
+0000CE 01CE 2A1104          16      LD  HL,(BASE)
+0000D1 01D1 7C               4      LD  A,H
+0000D2 01D2 01C902          10      LD  BC,BUF512_SWC2
+0000D5 01D5 09              11      ADD HL,BC
+0000D6 01D6 86               7      ADD A,(HL)
+0000D7 01D7 77               7      LD  (HL),A
                                 
-0000D7 01D7 2AE803          16      LD  HL,(BASE)
-0000DA 01DA 7C               4      LD  A,H
-0000DB 01DB 016E02          10      LD  BC,BUF512_SWC3
-0000DE 01DE 09              11      ADD HL,BC
-0000DF 01DF 86               7      ADD A,(HL)
-0000E0 01E0 77               7      LD  (HL),A
+0000D8 01D8 2A1104          16      LD  HL,(BASE)
+0000DB 01DB 7C               4      LD  A,H
+0000DC 01DC 01F702          10      LD  BC,BUF512_SWC3
+0000DF 01DF 09              11      ADD HL,BC
+0000E0 01E0 86               7      ADD A,(HL)
+0000E1 01E1 77               7      LD  (HL),A
                                 
-0000E1 01E1 2AE803          16      LD  HL,(BASE)
-0000E4 01E4 7C               4      LD  A,H
-0000E5 01E5 018002          10      LD  BC,BUF512_SWC4
-0000E8 01E8 09              11      ADD HL,BC
-0000E9 01E9 86               7      ADD A,(HL)
-0000EA 01EA 77               7      LD  (HL),A
+0000E2 01E2 2A1104          16      LD  HL,(BASE)
+0000E5 01E5 7C               4      LD  A,H
+0000E6 01E6 010903          10      LD  BC,BUF512_SWC4
+0000E9 01E9 09              11      ADD HL,BC
+0000EA 01EA 86               7      ADD A,(HL)
+0000EB 01EB 77               7      LD  (HL),A
                                 
-0000EB 01EB 2AE803          16      LD  HL,(BASE)
-0000EE 01EE 7C               4      LD  A,H
-0000EF 01EF 016003          10      LD  BC,SHOW_ERROR+2
-0000F2 01F2 09              11      ADD HL,BC
-0000F3 01F3 86               7      ADD A,(HL)
-0000F4 01F4 77               7      LD  (HL),A
+0000EC 01EC 2A1104          16      LD  HL,(BASE)
+0000EF 01EF 7C               4      LD  A,H
+0000F0 01F0 016004          10      LD  BC,SHOW_ERROR+2
+0000F3 01F3 09              11      ADD HL,BC
+0000F4 01F4 86               7      ADD A,(HL)
+0000F5 01F5 77               7      LD  (HL),A
                                 
-0000F5 01F5 2AE803          16      LD  HL,(BASE)
-0000F8 01F8 7C               4      LD  A,H
-0000F9 01F9 010803          10      LD  BC,CONST_+2
-0000FC 01FC 09              11      ADD HL,BC
-0000FD 01FD 86               7      ADD A,(HL)
-0000FE 01FE 77               7      LD  (HL),A
+0000F6 01F6 2A1104          16      LD  HL,(BASE)
+0000F9 01F9 7C               4      LD  A,H
+0000FA 01FA 010804          10      LD  BC,CONST_+2
+0000FD 01FD 09              11      ADD HL,BC
+0000FE 01FE 86               7      ADD A,(HL)
+0000FF 01FF 77               7      LD  (HL),A
                                 
-0000FF 01FF 2AE803          16      LD  HL,(BASE)
-000102 0202 7C               4      LD  A,H
-000103 0203 010B03          10      LD  BC,CONIN+2
-000106 0206 09              11      ADD HL,BC
-000107 0207 86               7      ADD A,(HL)
-000108 0208 77               7      LD  (HL),A
+000100 0200 2A1104          16      LD  HL,(BASE)
+000103 0203 7C               4      LD  A,H
+000104 0204 010B04          10      LD  BC,CONIN+2
+000107 0207 09              11      ADD HL,BC
+000108 0208 86               7      ADD A,(HL)
+000109 0209 77               7      LD  (HL),A
                                 
-000109 0209 2AE803          16      LD  HL,(BASE)
-00010C 020C 7C               4      LD  A,H
-00010D 020D 010E03          10      LD  BC,CONOUT+2
-000110 0210 09              11      ADD HL,BC
-000111 0211 86               7      ADD A,(HL)
-000112 0212 77               7      LD  (HL),A
+00010A 020A 2A1104          16      LD  HL,(BASE)
+00010D 020D 7C               4      LD  A,H
+00010E 020E 010E04          10      LD  BC,CONOUT+2
+000111 0211 09              11      ADD HL,BC
+000112 0212 86               7      ADD A,(HL)
+000113 0213 77               7      LD  (HL),A
                                 
-000113 0213 2AE803          16      LD  HL,(BASE)
-000116 0216 7C               4      LD  A,H
-000117 0217 011903          10      LD  BC,FCBPAT+2
-00011A 021A 09              11      ADD HL,BC
-00011B 021B 86               7      ADD A,(HL)
-00011C 021C 77               7      LD  (HL),A
+000114 0214 2A1104          16      LD  HL,(BASE)
+000117 0217 7C               4      LD  A,H
+000118 0218 011904          10      LD  BC,FCBPAT+2
+00011B 021B 09              11      ADD HL,BC
+00011C 021C 86               7      ADD A,(HL)
+00011D 021D 77               7      LD  (HL),A
                                 
-00011D 021D 2AE803          16      LD  HL,(BASE)
-000120 0220 111500          10      LD  DE,BDOS1
-000123 0223 19              11      ADD HL,DE
-000124 0224 EB               4      EX  DE,HL
+00011E 021E 2A1104          16      LD  HL,(BASE)
+000121 0221 7C               4      LD  A,H
+000122 0222 014200          10      LD  BC,BUFIN_SWC
+000125 0225 09              11      ADD HL,BC
+000126 0226 86               7      ADD A,(HL)
+000127 0227 77               7      LD  (HL),A
                                 
-000125 0225 2AE803          16      LD  HL,(BASE)
-000128 0228 2E06             7      LD  L,BDOS0
-00012A 022A 25               4      DEC H
-00012B 022B 25               4      DEC H
-00012C 022C 220600          16      LD  (SYSTEM+1),HL
-00012F 022F 36C3            10      LD  (HL),0C3H   ;JP
-000131 0231 23               6      INC HL
-000132 0232 73               7      LD  (HL),E
-000133 0233 23               6      INC HL
-000134 0234 72               7      LD  (HL),D
+000128 0228 2A1104          16      LD  HL,(BASE)
+00012B 022B 7C               4      LD  A,H
+00012C 022C 013902          10      LD  BC,BUF512_SWC5
+00012F 022F 09              11      ADD HL,BC
+000130 0230 86               7      ADD A,(HL)
+000131 0231 77               7      LD  (HL),A
                                 
-000135 0235 0E19             7      LD  C,19H       ;(BDOS)_CURDRV カレントドライブ番号の獲得
-000137 0237 CD7DF3          17      CALL    BDOS
-00013A 023A 3C               4      INC A
+000132 0232 2A1104          16      LD  HL,(BASE)
+000135 0235 7C               4      LD  A,H
+000136 0236 014B00          10      LD  BC,ENV_SWC
+000139 0239 09              11      ADD HL,BC
+00013A 023A 86               7      ADD A,(HL)
+00013B 023B 77               7      LD  (HL),A
                                 
-00013B 023B 2AE803          16      LD  HL,(BASE)
-00013E 023E 019E02          10      LD  BC,FCBCMD
-000141 0241 09              11      ADD HL,BC
-000142 0242 77               7      LD  (HL),A
-000143 0243 C640             7      ADD A,040H
-000145 0245 326F03          13      LD  (V_SHELL),A
+00013C 023C 2A1104          16      LD  HL,(BASE)
+00013F 023F 7C               4      LD  A,H
+000140 0240 015502          10      LD  BC,BUF512_SWC6
+000143 0243 09              11      ADD HL,BC
+000144 0244 86               7      ADD A,(HL)
+000145 0245 77               7      LD  (HL),A
                                 
-000148 0248 3E28             7      LD  A,40
-00014A 024A 32AEF3          13      LD  (LINL40),A
-00014D 024D FD2AC0FC        20      LD  IY,(EXPTBL-1)   ;メインROMスロット
-000151 0251 DD216C00        14      LD  IX,INITXT
-000155 0255 CD1C00          17      CALL    CALSLT
-000158 0258 FD2AC0FC        20      LD  IY,(EXPTBL-1)   ;メインROMスロット
-00015C 025C DD217800        14      LD  IX,SETTXT
-000160 0260 CD1C00          17      CALL    CALSLT
+000146 0246 2A1104          16      LD  HL,(BASE)
+000149 0249 111500          10      LD  DE,BDOS1
+00014C 024C 19              11      ADD HL,DE
+00014D 024D EB               4      EX  DE,HL
                                 
-000163 0263 113003          10      LD  DE,TITLE
-000166 0266 0E09             7      LD  C,9
-000168 0268 CD7DF3          17      CALL    BDOS
-00016B 026B 3AE603          13      LD  A,(ISDOS1)
-00016E 026E 87               4      ADD A,A
-00016F 026F 3854            12      JR  C,DOS1
-000171 0271 1E32             7      LD  E,'2'
-000173 0273 0E02             7      LD  C,2
-000175 0275 CD7DF3          17      CALL    BDOS
-000178 0278 3AE703          13      LD  A,(OS_EXT)
-00017B 027B FE01             7      CP  1
-00017D 027D 2008            12      JR  NZ,NONEXTOR
-00017F 027F 113B03          10      LD  DE,TITLE_NEXTOR
-000182 0282 0E09             7      LD  C,9
-000184 0284 CD7DF3          17      CALL    BDOS
-       0287                     NONEXTOR:
-000187 0287 216903          10      LD  HL,N_SHELL
-00018A 028A 116F03          10      LD  DE,V_SHELL
-00018D 028D 0E6C             7      LD  C,06CH      ;_SENV 環境変数のセット
-00018F 028F CD7DF3          17      CALL    BDOS
+00014E 024E 2A1104          16      LD  HL,(BASE)
+000151 0251 2E06             7      LD  L,BDOS0
+000153 0253 25               4      DEC H
+000154 0254 25               4      DEC H
+000155 0255 220600          16      LD  (SYSTEM+1),HL
+000158 0258 36C3            10      LD  (HL),0C3H   ;JP
+00015A 025A 23               6      INC HL
+00015B 025B 73               7      LD  (HL),E
+00015C 025C 23               6      INC HL
+00015D 025D 72               7      LD  (HL),D
                                 
-000192 0292 3AC1FC          13      LD  A,(EXPTBL)  ;メインROMスロット
-000195 0295 212B00          10      LD  HL,002BH    ;キャラクターセット・日時フォーマット・ビデオ信号の種別
-000198 0298 CD0C00          17      CALL    RDSLT
-00019B 029B 0F               4      RRCA
-00019C 029C 0F               4      RRCA
-00019D 029D 0F               4      RRCA
-00019E 029E 0F               4      RRCA
-00019F 029F E603             7      AND 3
-0001A1 02A1 3D               4      DEC A
-0001A2 02A2 118C03          10      LD  DE,V_DATE1
-0001A5 02A5 2809            12      JR  Z,DATEOK
-0001A7 02A7 3D               4      DEC A
-0001A8 02A8 119503          10      LD  DE,V_DATE2
-0001AB 02AB 2803            12      JR  Z,DATEOK
-0001AD 02AD 118303          10      LD  DE,V_DATE0
-       02B0                     DATEOK:
-0001B0 02B0 217E03          10      LD  HL,N_DATE
-0001B3 02B3 0E6C             7      LD  C,06CH      ;_SENV 環境変数のセット
-0001B5 02B5 CD7DF3          17      CALL    BDOS
+00015E 025E 0E19             7      LD  C,19H       ;(BDOS)_CURDRV カレントドライブ番号の獲得
+000160 0260 CD7DF3          17      CALL    BDOS
+000163 0263 3C               4      INC A
                                 
-0001B8 02B8 219E03          10      LD  HL,N_TIME
-0001BB 02BB 11A303          10      LD  DE,V_TIME
-0001BE 02BE 0E6C             7      LD  C,06CH      ;_SENV 環境変数のセット
-0001C0 02C0 CD7DF3          17      CALL    BDOS
-0001C3 02C3 180F            12      JR  DOS2
-       02C5                     DOS1:
-0001C5 02C5 3AE703          13      LD  A,(OS_EXT)
-0001C8 02C8 FEFF             7      CP  0FFH
-0001CA 02CA 2008            12      JR  NZ,NOTABLACUS
-0001CC 02CC 114403          10      LD  DE,TITLE_TABLACUS
-0001CF 02CF 0E09             7      LD  C,9
-0001D1 02D1 CD7DF3          17      CALL    BDOS
-       02D4                     NOTABLACUS:
-       02D4                     DOS2:
-0001D4 02D4 114F03          10      LD  DE,TITLE2
-0001D7 02D7 0E09             7      LD  C,9
-0001D9 02D9 CD7DF3          17      CALL    BDOS
+000164 0264 2A1104          16      LD  HL,(BASE)
+000167 0267 012703          10      LD  BC,FCBCMD
+00016A 026A 09              11      ADD HL,BC
+00016B 026B 77               7      LD  (HL),A
+00016C 026C C640             7      ADD A,040H
+00016E 026E 329803          13      LD  (V_SHELL),A
                                 
-0001DC 02DC 212700          10      LD  HL,VER_BCD
-0001DF 02DF 7C               4      LD  A,H
-0001E0 02E0 CD1003          17      CALL    PRTHX1
-0001E3 02E3 3E2E             7      LD  A,'.'
-0001E5 02E5 CD1303          17      CALL    MSG_A
-0001E8 02E8 7D               4      LD  A,L
-0001E9 02E9 CD0703          17      CALL    PRTHX
+000171 0271 3E28             7      LD  A,40
+000173 0273 32AEF3          13      LD  (LINL40),A
+000176 0276 FD2AC0FC        20      LD  IY,(EXPTBL-1)   ;メインROMスロット
+00017A 027A DD216C00        14      LD  IX,INITXT
+00017E 027E CD1C00          17      CALL    CALSLT
+000181 0281 FD2AC0FC        20      LD  IY,(EXPTBL-1)   ;メインROMスロット
+000185 0285 DD217800        14      LD  IX,SETTXT
+000189 0289 CD1C00          17      CALL    CALSLT
                                 
-0001EC 02EC 115A03          10      LD  DE,TITLE3
-0001EF 02EF 0E09             7      LD  C,9
-0001F1 02F1 CD7DF3          17      CALL    BDOS
+00018C 028C 115903          10      LD  DE,TITLE
+00018F 028F 0E09             7      LD  C,9
+000191 0291 CD7DF3          17      CALL    BDOS
+000194 0294 3A0F04          13      LD  A,(ISDOS1)
+000197 0297 87               4      ADD A,A
+000198 0298 3854            12      JR  C,DOS1
+00019A 029A 1E32             7      LD  E,'2'
+00019C 029C 0E02             7      LD  C,2
+00019E 029E CD7DF3          17      CALL    BDOS
+0001A1 02A1 3A1004          13      LD  A,(OS_EXT)
+0001A4 02A4 FE01             7      CP  1
+0001A6 02A6 2008            12      JR  NZ,NONEXTOR
+0001A8 02A8 116403          10      LD  DE,TITLE_NEXTOR
+0001AB 02AB 0E09             7      LD  C,9
+0001AD 02AD CD7DF3          17      CALL    BDOS
+       02B0                     NONEXTOR:
+0001B0 02B0 219203          10      LD  HL,N_SHELL
+0001B3 02B3 119803          10      LD  DE,V_SHELL
+0001B6 02B6 0E6C             7      LD  C,06CH      ;_SENV 環境変数のセット
+0001B8 02B8 CD7DF3          17      CALL    BDOS
                                 
-0001F4 02F4 010900          10      LD  BC,9
-0001F7 02F7 216003          10      LD  HL,AUTOEXEC
-0001FA 02FA 118100          10      LD  DE,DTA1+1
-0001FD 02FD EDB0                    LDIR
-0001FF 02FF 3E09             7      LD  A,9
-000201 0301 2A0100          16      LD  HL,(1)
-000204 0304 2E10             7      LD  L,CBOOT & $FF
-       0306                     JP_HL:
-000206 0306 E9               4      JP  (HL)
+0001BB 02BB 3AC1FC          13      LD  A,(EXPTBL)  ;メインROMスロット
+0001BE 02BE 212B00          10      LD  HL,002BH    ;キャラクターセット・日時フォーマット・ビデオ信号の種別
+0001C1 02C1 CD0C00          17      CALL    RDSLT
+0001C4 02C4 0F               4      RRCA
+0001C5 02C5 0F               4      RRCA
+0001C6 02C6 0F               4      RRCA
+0001C7 02C7 0F               4      RRCA
+0001C8 02C8 E603             7      AND 3
+0001CA 02CA 3D               4      DEC A
+0001CB 02CB 11B503          10      LD  DE,V_DATE1
+0001CE 02CE 2809            12      JR  Z,DATEOK
+0001D0 02D0 3D               4      DEC A
+0001D1 02D1 11BE03          10      LD  DE,V_DATE2
+0001D4 02D4 2803            12      JR  Z,DATEOK
+0001D6 02D6 11AC03          10      LD  DE,V_DATE0
+       02D9                     DATEOK:
+0001D9 02D9 21A703          10      LD  HL,N_DATE
+0001DC 02DC 0E6C             7      LD  C,06CH      ;_SENV 環境変数のセット
+0001DE 02DE CD7DF3          17      CALL    BDOS
                                 
-       0307                     PRTHX:
-000207 0307 F5              11      PUSH    AF
-000208 0308 07               4      RLCA
-000209 0309 07               4      RLCA
-00020A 030A 07               4      RLCA
-00020B 030B 07               4      RLCA
-00020C 030C CD1003          17      CALL    PRTHX1
-00020F 030F F1              10      POP AF
-       0310                     PRTHX1:
-000210 0310 CD2603          17      CALL    ASC
-       0313                     MSG_A:
-000213 0313 F5              11      PUSH    AF
-000214 0314 C5              11      PUSH    BC
-000215 0315 D5              11      PUSH    DE
-000216 0316 E5              11      PUSH    HL
-000217 0317 DDE5            15      PUSH    IX
-000219 0319 5F               4      LD  E,A
-00021A 031A 0E02             7      LD  C,2
-00021C 031C CD0500          17      CALL    SYSTEM
-00021F 031F DDE1            14      POP IX
-000221 0321 E1              10      POP HL
-000222 0322 D1              10      POP DE
-000223 0323 C1              10      POP BC
-000224 0324 F1              10      POP AF
-000225 0325 C9              10      RET
+0001E1 02E1 21C703          10      LD  HL,N_TIME
+0001E4 02E4 11CC03          10      LD  DE,V_TIME
+0001E7 02E7 0E6C             7      LD  C,06CH      ;_SENV 環境変数のセット
+0001E9 02E9 CD7DF3          17      CALL    BDOS
+0001EC 02EC 180F            12      JR  DOS2
+       02EE                     DOS1:
+0001EE 02EE 3A1004          13      LD  A,(OS_EXT)
+0001F1 02F1 FEFF             7      CP  0FFH
+0001F3 02F3 2008            12      JR  NZ,NOTABLACUS
+0001F5 02F5 116D03          10      LD  DE,TITLE_TABLACUS
+0001F8 02F8 0E09             7      LD  C,9
+0001FA 02FA CD7DF3          17      CALL    BDOS
+       02FD                     NOTABLACUS:
+       02FD                     DOS2:
+0001FD 02FD 117803          10      LD  DE,TITLE2
+000200 0300 0E09             7      LD  C,9
+000202 0302 CD7DF3          17      CALL    BDOS
                                 
-       0326                     ASC:
-000226 0326 E60F             7      AND 00FH
-000228 0328 F630             7      OR  '0'
-00022A 032A FE39             7      CP  '9'
-00022C 032C D8              11      RET C
-00022D 032D C607             7      ADD A,7
-00022F 032F C9              10      RET
+000205 0305 212800          10      LD  HL,VER_BCD
+000208 0308 7C               4      LD  A,H
+000209 0309 CD3903          17      CALL    PRTHX1
+00020C 030C 3E2E             7      LD  A,'.'
+00020E 030E CD3C03          17      CALL    MSG_A
+000211 0311 7D               4      LD  A,L
+000212 0312 CD3003          17      CALL    PRTHX
                                 
-       0330                     TITLE:
-000230 0330 70736575646F2044        DB  "pseudo DOS$"
+000215 0315 118303          10      LD  DE,TITLE3
+000218 0318 0E09             7      LD  C,9
+00021A 031A CD7DF3          17      CALL    BDOS
+                                
+00021D 031D 010900          10      LD  BC,9
+000220 0320 218903          10      LD  HL,AUTOEXEC
+000223 0323 118100          10      LD  DE,DTA1+1
+000226 0326 EDB0                    LDIR
+000228 0328 3E09             7      LD  A,9
+00022A 032A 2A0100          16      LD  HL,(1)
+00022D 032D 2E10             7      LD  L,CBOOT & $FF
+       032F                     JP_HL:
+00022F 032F E9               4      JP  (HL)
+                                
+       0330                     PRTHX:
+000230 0330 F5              11      PUSH    AF
+000231 0331 07               4      RLCA
+000232 0332 07               4      RLCA
+000233 0333 07               4      RLCA
+000234 0334 07               4      RLCA
+000235 0335 CD3903          17      CALL    PRTHX1
+000238 0338 F1              10      POP AF
+       0339                     PRTHX1:
+000239 0339 CD4F03          17      CALL    ASC
+       033C                     MSG_A:
+00023C 033C F5              11      PUSH    AF
+00023D 033D C5              11      PUSH    BC
+00023E 033E D5              11      PUSH    DE
+00023F 033F E5              11      PUSH    HL
+000240 0340 DDE5            15      PUSH    IX
+000242 0342 5F               4      LD  E,A
+000243 0343 0E02             7      LD  C,2
+000245 0345 CD0500          17      CALL    SYSTEM
+000248 0348 DDE1            14      POP IX
+00024A 034A E1              10      POP HL
+00024B 034B D1              10      POP DE
+00024C 034C C1              10      POP BC
+00024D 034D F1              10      POP AF
+00024E 034E C9              10      RET
+                                
+       034F                     ASC:
+00024F 034F E60F             7      AND 00FH
+000251 0351 F630             7      OR  '0'
+000253 0353 FE3A             7      CP  '9'+1
+000255 0355 D8              11      RET C
+000256 0356 C607             7      ADD A,7
+000258 0358 C9              10      RET
+                                
+       0359                     TITLE:
+000259 0359 70736575646F2044        DB  "pseudo DOS$"
             4F5324              
-       033B                     TITLE_NEXTOR:
-00023B 033B 284E4558544F5229        DB  "(NEXTOR)$"
+       0364                     TITLE_NEXTOR:
+000264 0364 284E4558544F5229        DB  "(NEXTOR)$"
             24                  
-       0344                     TITLE_TABLACUS:
-000244 0344 285461626C616375        DB  "(Tablacus)$"
+       036D                     TITLE_TABLACUS:
+00026D 036D 285461626C616375        DB  "(Tablacus)$"
             732924              
-       034F                     TITLE2:
-00024F 034F 20666F72204D5358        DB  " for MSX v$"
+       0378                     TITLE2:
+000278 0378 20666F72204D5358        DB  " for MSX v$"
             207624              
-       035A                     TITLE3:
-00025A 035A 2047616B7524            DB  " Gaku$"
-       0360                     AUTOEXEC:
-000260 0360 4155544F45584543        DB  "AUTOEXEC",0
+       0383                     TITLE3:
+000283 0383 2047616B7524            DB  " Gaku$"
+       0389                     AUTOEXEC:
+000289 0389 4155544F45584543        DB  "AUTOEXEC",0
             00                  
-       0369                     N_SHELL:
-000269 0369 5348454C4C00            DB  "SHELL",0
-       036F                     V_SHELL:
-00026F 036F 413A5C434F4D4D41        DB  "A:\\COMMAND.COM",0
+       0392                     N_SHELL:
+000292 0392 5348454C4C00            DB  "SHELL",0
+       0398                     V_SHELL:
+000298 0398 413A5C434F4D4D41        DB  "A:\\COMMAND.COM",0
             4E442E434F4D00      
-       037E                     N_DATE:
-00027E 037E 4441544500              DB  "DATE",0
-       0383                     V_DATE0:
-000283 0383 79792D6D6D2D6464        DB  "yy-mm-dd",0
+       03A7                     N_DATE:
+0002A7 03A7 4441544500              DB  "DATE",0
+       03AC                     V_DATE0:
+0002AC 03AC 79792D6D6D2D6464        DB  "yy-mm-dd",0
             00                  
-       038C                     V_DATE1:
-00028C 038C 6D6D2D64642D7979        DB  "mm-dd-yy",0
+       03B5                     V_DATE1:
+0002B5 03B5 6D6D2D64642D7979        DB  "mm-dd-yy",0
             00                  
-       0395                     V_DATE2:
-000295 0395 64642D6D6D2D7979        DB  "dd-mm-yy",0
+       03BE                     V_DATE2:
+0002BE 03BE 64642D6D6D2D7979        DB  "dd-mm-yy",0
             00                  
-       039E                     N_TIME:
-00029E 039E 54494D4500              DB  "TIME",0
-       03A3                     V_TIME:
-0002A3 03A3 323400                  DB  "24",0
-       03A6                     Z_TIME:
-0002A6 03A6                         DS  64
-       03E6                     ISDOS1:
-0002E6 03E6 00                      DB  0
-       03E7                     OS_EXT:
-0002E7 03E7 00                      DB  0
-       03E8                     BASE:
-0002E8 03E8 0000                    DW  0
-       03EA                     REAL:
-0002EA 0004                         ORG 4,REAL-0100H
+       03C7                     N_TIME:
+0002C7 03C7 54494D4500              DB  "TIME",0
+       03CC                     V_TIME:
+0002CC 03CC 323400                  DB  "24",0
+       03CF                     Z_TIME:
+0002CF 03CF                         DS  64
+       040F                     ISDOS1:
+00030F 040F 00                      DB  0
+       0410                     OS_EXT:
+000310 0410 00                      DB  0
+       0411                     BASE:
+000311 0411 0000                    DW  0
+       0413                     REAL:
+000313 0004                         ORG 4,REAL-0100H
        0004                     MAIN:
-0002EA 0004 0000                    DW  0
+000313 0004 0000                    DW  0
        0006                     BDOS0:
-0002EC 0006 C31500          10      JP  BDOS1
+000315 0006 C31500          10      JP  BDOS1
        0008                     BDOS0_SWC   EQU $-1
        0009                     TERM:
-0002EF 0009 78               4      LD  A,B
-0002F0 000A 32C4F7          13      LD  (TRCFLG),A
-0002F3 000D 210000          10      LD  HL,0
-0002F6 0010 E5              11      PUSH    HL
-0002F7 0011 2AAFF6          16      LD  HL,(DEFAB)
-0002FA 0014 E9               4      JP  (HL)
+000318 0009 78               4      LD  A,B
+000319 000A 32C4F7          13      LD  (TRCFLG),A
+00031C 000D 210000          10      LD  HL,0
+00031F 0010 E5              11      PUSH    HL
+000320 0011 2AAFF6          16      LD  HL,(DEFAB)
+000323 0014 E9               4      JP  (HL)
        0015                     BDOS1:
-0002FB 0015 0C               4      INC C
-0002FC 0016 0D               4      DEC C
+000324 0015 0C               4      INC C
+000325 0016 0D               4      DEC C
                                                 ;BDOS0+013Hを0にするとバッチ停止されるため0が書き込みされる場合がある
-0002FD 0017 CA0000          10      JP  Z,0     ;だから、ここのアドレスをBDOS0+011HもしくはBDOS0+012Hにする
-000300 001A ED73B1F6        20      LD  (SAVSTK),SP
-000304 001E 3263F6          13      LD  (SAVE_A),A
-000307 0021 DD22E5F4        20      LD  (SAVE_IX),IX
-00030B 0025 FD22E7F4        20      LD  (SAVE_IY),IY
-00030F 0029 79               4      LD  A,C
-000310 002A FE62             7      CP  062H        ;_TERM エラーコードを返して終了
-000312 002C 28DB            12      JR  Z,TERM
-000314 002E 3AB2F6          13      LD  A,(SAVSTK+1)
-000317 0031 87               4      ADD A,A
-000318 0032 3804            12      JR  C,BDOS_SPOK
-00031A 0034 ED7BA7F6        20      LD  SP,(EXTSP)
+000326 0017 CA0000          10      JP  Z,0     ;だから、ここのアドレスをBDOS0+011HもしくはBDOS0+012Hにする
+000329 001A ED73B1F6        20      LD  (SAVSTK),SP
+00032D 001E 3263F6          13      LD  (SAVE_A),A
+000330 0021 DD22E5F4        20      LD  (SAVE_IX),IX
+000334 0025 FD22E7F4        20      LD  (SAVE_IY),IY
+000338 0029 79               4      LD  A,C
+000339 002A FE62             7      CP  062H        ;_TERM エラーコードを返して終了
+00033B 002C 28DB            12      JR  Z,TERM
+00033D 002E 3AB2F6          13      LD  A,(SAVSTK+1)
+000340 0031 87               4      ADD A,A
+000341 0032 3804            12      JR  C,BDOS_SPOK
+000343 0034 ED7BA7F6        20      LD  SP,(EXTSP)
        0038                     BDOS_SPOK:
-00031E 0038 79               4      LD  A,C
-00031F 0039 FE09             7      CP  9       ;_STROUT 文字列出力
-000321 003B CAFA01          10      JP  Z,_SYS09
+000347 0038 79               4      LD  A,C
+000348 0039 FE09             7      CP  9       ;_STROUT 文字列出力
+00034A 003B CA1102          10      JP  Z,_SYS09
        003D                     SYS09_SWC   EQU     $-1
-000324 003E FE63             7      CP  063H        ;_DEFAB アボート終了ルーチンの定義
-000326 0040 2004            12      JR  NZ,BDOS2
-000328 0042 ED53AFF6        20      LD  (DEFAB),DE
-       0046                     BDOS2:
-00032C 0046 FE1A             7      CP  01AH        ;_SETDTA DTAの設定
-00032E 0048 2004            12      JR  NZ,BDOS2_
-000330 004A ED53B5F6        20      LD  (_DTA),DE
-       004E                     BDOS2_:
-000334 004E 32DFF4          13      LD  (SAVE_C),A
-000337 0051 FE0F             7      CP  00FH        ;_FOPEN ファイルオープン
-000339 0053 3859            12      JR  C,SAVEFCB0
-00033B 0055 FE12             7      CP  012H        ;_SNEXT ファイル検索 続き
-00033D 0057 2004            12      JR  NZ,NOBD12
-00033F 0059 ED5B07F3        20      LD  DE,(FCB11)
-       005D                     NOBD12:
-000343 005D FE18             7      CP  018H        ;_LOGIN ログインベクトルの獲得
-000345 005F 383A            12      JR  C,SAVEFCB36
-000347 0061 FE21             7      CP  021H        ;_RDRND ランダム読み出し
-000349 0063 3849            12      JR  C,SAVEFCB0
-00034B 0065 FE29             7      CP  028H+1      ;_WRZER ゼロ書き込みを伴うランダム書き込み+1
-00034D 0067 3832            12      JR  C,SAVEFCB36
-00034F 0069 FE31             7      CP  031H        ;_DPARM ディスクパラメータの獲得
-000351 006B 282E            12      JR  Z,SAVEFCB36
-000353 006D FE40             7      CP  040H        ;_FFIRST 最初のエントリ検索
-000355 006F 282A            12      JR  Z,SAVE_PATH
-000357 0071 FE42             7      CP  042H        ;_FNEW 新しいエントリの検索
-000359 0073 2826            12      JR  Z,SAVE_PATH
-00035B 0075 FE43             7      CP  043H        ;_OPEN ファイルハンドルのオープン
-00035D 0077 2822            12      JR  Z,SAVE_PATH
-00035F 0079 FE44             7      CP  044H        ;_CREATE ファイルハンドルの作成
-000361 007B 281E            12      JR  Z,SAVE_PATH
-000363 007D FE4C             7      CP  04CH        ;_HTEST ファイルハンドルの検査
-000365 007F 281A            12      JR  Z,SAVE_PATH
-000367 0081 FE4D             7      CP  04DH        ;_DELETE ファイル、サブディレクトリの削除
-000369 0083 3829            12      JR  C,SAVEFCB0
-00036B 0085 FE52             7      CP  051H+1      ;_FTIME ファイルの日付および時刻の獲得・設定
-00036D 0087 3812            12      JR  C,SAVE_PATH
-00036F 0089 FE59             7      CP  059H        ;_GETCD カレントディレクトリの獲得
-000371 008B 3821            12      JR  C,SAVEFCB0
-000373 008D FE5D             7      CP  05CH+1      ;_PFILE ファイル名の解析+1
-000375 008F 380A            12      JR  C,SAVE_PATH
-000377 0091 FE5E             7      CP  05EH        ;_WPATH パス文字列全体の獲得
-000379 0093 2806            12      JR  Z,SAVE_PATH
-00037B 0095 FE66             7      CP  066H        ;_EXPLAIN エラーコードの説明
-00037D 0097 2802            12      JR  Z,SAVE_PATH
-00037F 0099 1813            12      JR  SAVEFCB0
-       009B                     SAVEFCB36:
-       009B                     SAVE_PATH:
-000381 009B 7A               4      LD  A,D
-000382 009C FE3F             7      CP  03FH        ;ページ1にかぶる？
-000384 009E 380E            12      JR  C,SAVEFCB0
-000386 00A0 FE80             7      CP  080H
-000388 00A2 300A            12      JR  NC,SAVEFCB0
-00038A 00A4 3E24             7      LD  A,36
-00038C 00A6 CB71             8      BIT 6,C     ;DOS2のファンクションコール？
-00038E 00A8 2805            12      JR  Z,SAVEFCB1
-000390 00AA 3E40             7      LD  A,64        ;DOS2CALLは64バイト設定する
-000392 00AC 1801            12      JR  SAVEFCB1
-       00AE                     SAVEFCB0:
-000394 00AE AF               4      XOR A
-       00AF                     SAVEFCB1:
-000395 00AF 3262F6          13      LD  (DE_MEM_SIZE),A
-000398 00B2 B7               4      OR  A
-000399 00B3 2815            12      JR  Z,BDOS3
-00039B 00B5 C5              11      PUSH    BC
-00039C 00B6 E5              11      PUSH    HL
-00039D 00B7 ED53E1F4        20      LD  (SAVE_DE),DE
-0003A1 00BB 4F               4      LD  C,A
-0003A2 00BC 0600             7      LD  B,0
-0003A4 00BE 211FF4          10      LD  HL,ALT_MEM
-0003A7 00C1 EB               4      EX  DE,HL
-0003A8 00C2 D5              11      PUSH    DE
-0003A9 00C3 EDB0                    LDIR
-0003AB 00C5 AF               4      XOR A
-0003AC 00C6 12               7      LD  (DE),A
-0003AD 00C7 D1              10      POP DE
-0003AE 00C8 E1              10      POP HL
-0003AF 00C9 C1              10      POP BC
-       00CA                     BDOS3:
-0003B0 00CA AF               4      XOR A
-0003B1 00CB 32E0F4          13      LD  (IS_SAVE_IX_VAUE),A
-0003B4 00CE 79               4      LD  A,C
-0003B5 00CF FE40             7      CP  040H        ;最初のエントリ検索
-0003B7 00D1 3825            12      JR  C,BDOS3IX   ;次のエントリ検索
-0003B9 00D3 FE43             7      CP  042H+1      ;新しいエントリの検索
-0003BB 00D5 3021            12      JR  NC,BDOS3IX
-0003BD 00D7 DD7C             9      LD  A,IXH
-0003BF 00D9 FE3F             7      CP  03FH        ;ページ1にかぶる？
-0003C1 00DB 381B            12      JR  C,BDOS3IX
-0003C3 00DD FE80             7      CP  080H        ;
-0003C5 00DF 3017            12      JR  NC,BDOS3IX
-0003C7 00E1 32E0F4          13      LD  (IS_SAVE_IX_VAUE),A
-0003CA 00E4 C5              11      PUSH    BC
-0003CB 00E5 D5              11      PUSH    DE
-0003CC 00E6 E5              11      PUSH    HL
-0003CD 00E7 DDE5            15      PUSH    IX
-0003CF 00E9 E1              10      POP HL
-0003D0 00EA 115FF4          10      LD  DE,ALT_MEM2
-0003D3 00ED 014000          10      LD  BC,64
-0003D6 00F0 D5              11      PUSH    DE
-0003D7 00F1 EDB0                    LDIR
-0003D9 00F3 DDE1            14      POP IX
-0003DB 00F5 E1              10      POP HL
-0003DC 00F6 D1              10      POP DE
-0003DD 00F7 C1              10      POP BC
-       00F8                     BDOS3IX:
-0003DE 00F8 AF               4      XOR A
-0003DF 00F9 32E4F4          13      LD  (SAVE_HL+1),A
-0003E2 00FC 79               4      LD  A,C
-0003E3 00FD FE4E             7      CP  4EH     ;_RENAME ファイルあるいはサブディレクトリ名の変更
-0003E5 00FF 281C            12      JR  Z,SAVE_HL1
-0003E7 0101 FE4F             7      CP  4FH     ;_MOVE ファイルあるいはサブディレクトリの移動
-0003E9 0103 2818            12      JR  Z,SAVE_HL1
-0003EB 0105 FE53             7      CP  53H     ;_HRENAME ファイルハンドルの名前の変更
-0003ED 0107 2814            12      JR  Z,SAVE_HL1
-0003EF 0109 FE54             7      CP  54H     ;_HMOVE ファイルハンドルの移動
-0003F1 010B 2810            12      JR  Z,SAVE_HL1
-0003F3 010D FE5C             7      CP  05CH        ;_PFILE ファイル名の解析
-0003F5 010F 280C            12      JR  Z,SAVE_HL1
-0003F7 0111 FE40             7      CP  040H        ;_FFIRST 最初のエントリ検索
-0003F9 0113 2804            12      JR  Z,FIBCHECK
-0003FB 0115 FE42             7      CP  042H        ;_FNEW 新しいエントリ検索
-0003FD 0117 201F            12      JR  NZ,BDOS3HL
-       0119                     FIBCHECK:
-0003FF 0119 1A               7      LD  A,(DE)
-000400 011A 3C               4      INC A       ;DEがFIBならば0FFH
-000401 011B 201B            12      JR  NZ,BDOS3HL
-       011D                     SAVE_HL1:
-000403 011D 7C               4      LD  A,H
-000404 011E FE3F             7      CP  03FH        ;ページ1にかぶる？
-000406 0120 3816            12      JR  C,BDOS3HL
-000408 0122 FE80             7      CP  080H        ;
-00040A 0124 3012            12      JR  NC,BDOS3HL
-00040C 0126 22E3F4          16      LD  (SAVE_HL),HL
-00040F 0129 C5              11      PUSH    BC
-000410 012A D5              11      PUSH    DE
-000411 012B 014000          10      LD  BC,64
-000414 012E 119FF4          10      LD  DE,ALT_MEM3
-000417 0131 EDB0                    LDIR
-000419 0133 D1              10      POP DE
-00041A 0134 C1              10      POP BC
-00041B 0135 219FF4          10      LD  HL,ALT_MEM3
-       0138                     BDOS3HL:
-00041E 0138 79               4      LD  A,C
-00041F 0139 FE2F             7      CP  02FH
-000421 013B CA1702          10      JP  Z,RDABS
-       013D                     RDABS_SWC   EQU $-1
-000424 013E FE30             7      CP  030H
-000426 0140 CA6302          10      JP  Z,WRABS
-       0142                     WRABS_SWC   EQU $-1
-       0143                     BDOS_EXEC:
-000429 0143 3A63F6          13      LD  A,(SAVE_A)
-00042C 0146 CD7DF3          17      CALL    BDOS
+00034D 003E FE0A             7      CP  0AH
+00034F 0040 CA2E02          10      JP  Z,_BUFIN
+       0042                     BUFIN_SWC   EQU $-1
+000352 0043 FE6B             7      CP  06BH
+000354 0045 3805            12      JR  C,NOTENV
+000356 0047 FE6E             7      CP  06EH
+000358 0049 DA4B02          10      JP  C,_ENV
+       004B                     ENV_SWC EQU $-1
+       004C                     NOTENV:
+00035B 004C FE63             7      CP  063H        ;_DEFAB アボート終了ルーチンの定義
+00035D 004E 2004            12      JR  NZ,BDOS2
+00035F 0050 ED53AFF6        20      LD  (DEFAB),DE
+       0054                     BDOS2:
+000363 0054 FE1A             7      CP  01AH        ;_SETDTA DTAの設定
+000365 0056 2004            12      JR  NZ,BDOS2_
+000367 0058 ED53B5F6        20      LD  (_DTA),DE
+       005C                     BDOS2_:
+00036B 005C 32DFF4          13      LD  (SAVE_C),A
+00036E 005F FE0F             7      CP  00FH        ;_FOPEN ファイルオープン
+000370 0061 3859            12      JR  C,SAVEFCB0
+000372 0063 FE12             7      CP  012H        ;_SNEXT ファイル検索 続き
+000374 0065 2004            12      JR  NZ,NOBD12
+000376 0067 ED5B07F3        20      LD  DE,(FCB11)
+       006B                     NOBD12:
+00037A 006B FE18             7      CP  018H        ;_LOGIN ログインベクトルの獲得
+00037C 006D 383A            12      JR  C,SAVEFCB36
+00037E 006F FE21             7      CP  021H        ;_RDRND ランダム読み出し
+000380 0071 3849            12      JR  C,SAVEFCB0
+000382 0073 FE29             7      CP  028H+1      ;_WRZER ゼロ書き込みを伴うランダム書き込み+1
+000384 0075 3832            12      JR  C,SAVEFCB36
+000386 0077 FE31             7      CP  031H        ;_DPARM ディスクパラメータの獲得
+000388 0079 282E            12      JR  Z,SAVEFCB36
+00038A 007B FE40             7      CP  040H        ;_FFIRST 最初のエントリ検索
+00038C 007D 282A            12      JR  Z,SAVE_PATH
+00038E 007F FE42             7      CP  042H        ;_FNEW 新しいエントリの検索
+000390 0081 2826            12      JR  Z,SAVE_PATH
+000392 0083 FE43             7      CP  043H        ;_OPEN ファイルハンドルのオープン
+000394 0085 2822            12      JR  Z,SAVE_PATH
+000396 0087 FE44             7      CP  044H        ;_CREATE ファイルハンドルの作成
+000398 0089 281E            12      JR  Z,SAVE_PATH
+00039A 008B FE4C             7      CP  04CH        ;_HTEST ファイルハンドルの検査
+00039C 008D 281A            12      JR  Z,SAVE_PATH
+00039E 008F FE4D             7      CP  04DH        ;_DELETE ファイル、サブディレクトリの削除
+0003A0 0091 3829            12      JR  C,SAVEFCB0
+0003A2 0093 FE52             7      CP  051H+1      ;_FTIME ファイルの日付および時刻の獲得・設定
+0003A4 0095 3812            12      JR  C,SAVE_PATH
+0003A6 0097 FE59             7      CP  059H        ;_GETCD カレントディレクトリの獲得
+0003A8 0099 3821            12      JR  C,SAVEFCB0
+0003AA 009B FE5D             7      CP  05CH+1      ;_PFILE ファイル名の解析+1
+0003AC 009D 380A            12      JR  C,SAVE_PATH
+0003AE 009F FE5E             7      CP  05EH        ;_WPATH パス文字列全体の獲得
+0003B0 00A1 2806            12      JR  Z,SAVE_PATH
+0003B2 00A3 FE66             7      CP  066H        ;_EXPLAIN エラーコードの説明
+0003B4 00A5 2802            12      JR  Z,SAVE_PATH
+0003B6 00A7 1813            12      JR  SAVEFCB0
+       00A9                     SAVEFCB36:
+       00A9                     SAVE_PATH:
+0003B8 00A9 7A               4      LD  A,D
+0003B9 00AA FE3F             7      CP  03FH        ;ページ1にかぶる？
+0003BB 00AC 380E            12      JR  C,SAVEFCB0
+0003BD 00AE FE80             7      CP  080H
+0003BF 00B0 300A            12      JR  NC,SAVEFCB0
+0003C1 00B2 3E24             7      LD  A,36
+0003C3 00B4 CB71             8      BIT 6,C     ;DOS2のファンクションコール？
+0003C5 00B6 2805            12      JR  Z,SAVEFCB1
+0003C7 00B8 3E40             7      LD  A,64        ;DOS2CALLは64バイト設定する
+0003C9 00BA 1801            12      JR  SAVEFCB1
+       00BC                     SAVEFCB0:
+0003CB 00BC AF               4      XOR A
+       00BD                     SAVEFCB1:
+0003CC 00BD 3262F6          13      LD  (DE_MEM_SIZE),A
+0003CF 00C0 B7               4      OR  A
+0003D0 00C1 2815            12      JR  Z,BDOS3
+0003D2 00C3 C5              11      PUSH    BC
+0003D3 00C4 E5              11      PUSH    HL
+0003D4 00C5 ED53E1F4        20      LD  (SAVE_DE),DE
+0003D8 00C9 4F               4      LD  C,A
+0003D9 00CA 0600             7      LD  B,0
+0003DB 00CC 211FF4          10      LD  HL,ALT_MEM
+0003DE 00CF EB               4      EX  DE,HL
+0003DF 00D0 D5              11      PUSH    DE
+0003E0 00D1 EDB0                    LDIR
+0003E2 00D3 AF               4      XOR A
+0003E3 00D4 12               7      LD  (DE),A
+0003E4 00D5 D1              10      POP DE
+0003E5 00D6 E1              10      POP HL
+0003E6 00D7 C1              10      POP BC
+       00D8                     BDOS3:
+0003E7 00D8 AF               4      XOR A
+0003E8 00D9 32E0F4          13      LD  (IS_SAVE_IX_VAUE),A
+0003EB 00DC 79               4      LD  A,C
+0003EC 00DD FE40             7      CP  040H        ;最初のエントリ検索
+0003EE 00DF 3825            12      JR  C,BDOS3IX   ;次のエントリ検索
+0003F0 00E1 FE43             7      CP  042H+1      ;新しいエントリの検索
+0003F2 00E3 3021            12      JR  NC,BDOS3IX
+0003F4 00E5 DD7C             9      LD  A,IXH
+0003F6 00E7 FE3F             7      CP  03FH        ;ページ1にかぶる？
+0003F8 00E9 381B            12      JR  C,BDOS3IX
+0003FA 00EB FE80             7      CP  080H        ;
+0003FC 00ED 3017            12      JR  NC,BDOS3IX
+0003FE 00EF 32E0F4          13      LD  (IS_SAVE_IX_VAUE),A
+000401 00F2 C5              11      PUSH    BC
+000402 00F3 D5              11      PUSH    DE
+000403 00F4 E5              11      PUSH    HL
+000404 00F5 DDE5            15      PUSH    IX
+000406 00F7 E1              10      POP HL
+000407 00F8 115FF4          10      LD  DE,ALT_MEM2
+00040A 00FB 014000          10      LD  BC,64
+00040D 00FE D5              11      PUSH    DE
+00040E 00FF EDB0                    LDIR
+000410 0101 DDE1            14      POP IX
+000412 0103 E1              10      POP HL
+000413 0104 D1              10      POP DE
+000414 0105 C1              10      POP BC
+       0106                     BDOS3IX:
+000415 0106 AF               4      XOR A
+000416 0107 32E4F4          13      LD  (SAVE_HL+1),A
+000419 010A 79               4      LD  A,C
+00041A 010B FE4E             7      CP  4EH     ;_RENAME ファイルあるいはサブディレクトリ名の変更
+00041C 010D 281C            12      JR  Z,SAVE_HL1
+00041E 010F FE4F             7      CP  4FH     ;_MOVE ファイルあるいはサブディレクトリの移動
+000420 0111 2818            12      JR  Z,SAVE_HL1
+000422 0113 FE53             7      CP  53H     ;_HRENAME ファイルハンドルの名前の変更
+000424 0115 2814            12      JR  Z,SAVE_HL1
+000426 0117 FE54             7      CP  54H     ;_HMOVE ファイルハンドルの移動
+000428 0119 2810            12      JR  Z,SAVE_HL1
+00042A 011B FE5C             7      CP  05CH        ;_PFILE ファイル名の解析
+00042C 011D 280C            12      JR  Z,SAVE_HL1
+00042E 011F FE40             7      CP  040H        ;_FFIRST 最初のエントリ検索
+000430 0121 2804            12      JR  Z,FIBCHECK
+000432 0123 FE42             7      CP  042H        ;_FNEW 新しいエントリ検索
+000434 0125 201F            12      JR  NZ,BDOS3HL
+       0127                     FIBCHECK:
+000436 0127 1A               7      LD  A,(DE)
+000437 0128 3C               4      INC A       ;DEがFIBならば0FFH
+000438 0129 201B            12      JR  NZ,BDOS3HL
+       012B                     SAVE_HL1:
+00043A 012B 7C               4      LD  A,H
+00043B 012C FE3F             7      CP  03FH        ;ページ1にかぶる？
+00043D 012E 3816            12      JR  C,BDOS3HL
+00043F 0130 FE80             7      CP  080H        ;
+000441 0132 3012            12      JR  NC,BDOS3HL
+000443 0134 22E3F4          16      LD  (SAVE_HL),HL
+000446 0137 C5              11      PUSH    BC
+000447 0138 D5              11      PUSH    DE
+000448 0139 014000          10      LD  BC,64
+00044B 013C 119FF4          10      LD  DE,ALT_MEM3
+00044E 013F EDB0                    LDIR
+000450 0141 D1              10      POP DE
+000451 0142 C1              10      POP BC
+000452 0143 219FF4          10      LD  HL,ALT_MEM3
+       0146                     BDOS3HL:
+000455 0146 79               4      LD  A,C
+000456 0147 FE2F             7      CP  02FH
+000458 0149 CAA002          10      JP  Z,RDABS
+       014B                     RDABS_SWC   EQU $-1
+00045B 014C FE30             7      CP  030H
+00045D 014E CAEC02          10      JP  Z,WRABS
+       0150                     WRABS_SWC   EQU $-1
+       0151                     BDOS_EXEC:
+000460 0151 3A63F6          13      LD  A,(SAVE_A)
+000463 0154 CD7DF3          17      CALL    BDOS
                                 
-00042F 0149 F5              11      PUSH    AF
-000430 014A 3ADFF4          13      LD  A,(SAVE_C)
-000433 014D FE1B             7      CP  01BH            ;アロケーション情報の獲得
-000435 014F 2823            12      JR  Z,BDOS4IX
-000437 0151 FE6F             7      CP  06FH            ;MSX-DOSのバージョン番号の獲得
-000439 0153 281F            12      JR  Z,BDOS4IX
-00043B 0155 DD2AE5F4        20      LD  IX,(SAVE_IX)
-00043F 0159 FD2AE7F4        20      LD  IY,(SAVE_IY)
-000443 015D 3AE0F4          13      LD  A,(IS_SAVE_IX_VAUE)     ;最初のエントリ検索 + 次のエントリ検索
-000446 0160 B7               4      OR  A
-000447 0161 2811            12      JR  Z,BDOS4IX
-000449 0163 C5              11      PUSH    BC
-00044A 0164 D5              11      PUSH    DE
-00044B 0165 E5              11      PUSH    HL
-00044C 0166 DDE5            15      PUSH    IX
-00044E 0168 D1              10      POP DE
-00044F 0169 215FF4          10      LD  HL,ALT_MEM2
-000452 016C 014000          10      LD  BC,64
-000455 016F EDB0                    LDIR
-000457 0171 E1              10      POP HL
-000458 0172 D1              10      POP DE
-000459 0173 C1              10      POP BC
-       0174                     BDOS4IX:
-00045A 0174 3A62F6          13      LD  A,(DE_MEM_SIZE)
-00045D 0177 B7               4      OR  A
-00045E 0178 2812            12      JR  Z,BDOS4
-000460 017A C5              11      PUSH    BC
-000461 017B D5              11      PUSH    DE
-000462 017C E5              11      PUSH    HL
-000463 017D 4F               4      LD  C,A
-000464 017E 0600             7      LD  B,0
-000466 0180 211FF4          10      LD  HL,ALT_MEM
-000469 0183 ED5BE1F4        20      LD  DE,(SAVE_DE)
-00046D 0187 EDB0                    LDIR
-00046F 0189 E1              10      POP HL
-000470 018A D1              10      POP DE
-000471 018B C1              10      POP BC
-       018C                     BDOS4:
-000472 018C 3AE4F4          13      LD  A,(SAVE_HL+1)
-000475 018F B7               4      OR  A
-000476 0190 2812            12      JR  Z,BDOS5
-000478 0192 C5              11      PUSH    BC
-000479 0193 D5              11      PUSH    DE
-00047A 0194 E5              11      PUSH    HL
-00047B 0195 010B00          10      LD  BC,11
-00047E 0198 219FF4          10      LD  HL,ALT_MEM3
-000481 019B ED5BE3F4        20      LD  DE,(SAVE_HL)
-000485 019F EDB0                    LDIR
-000487 01A1 E1              10      POP HL
-000488 01A2 D1              10      POP DE
-000489 01A3 C1              10      POP BC
-       01A4                     BDOS5:
-00048A 01A4 3ADFF4          13      LD  A,(SAVE_C)
-00048D 01A7 FE6F             7      CP  06FH        ;_DOSVER MSX-DOSのバージョン番号の獲得
-00048F 01A9 2013            12      JR  NZ,BDOS7
-000491 01AB 04               4      INC B
-000492 01AC 05               4      DEC B
-000493 01AD 2802            12      JR  Z,S6F_1
-000495 01AF 59               4      LD  E,C     ;DOS2の場合
-000496 01B0 50               4      LD  D,B     ;MSXDOS2.SYSのバージョンをカーネルに合わす
-       01B1                     S6F_1:
-000497 01B1 DD25            10      DEC IXH     ;NEXTOR判別
-000499 01B3 2807            12      JR  Z,NEXTOR
-00049B 01B5 DD21EDEC        14      LD  IX,0ECEDH   ;似非DOS判別用(INC IXがあるのでIXが0EDEDHになる)
-00049F 01B9 212700          10      LD  HL,VER_BCD  ;NEXTORじゃない場合はHLに似非DOSのバージョンが返る
-       01BC                     NEXTOR:
-0004A2 01BC DD24            10      INC IXH
-       01BE                     BDOS7:
-0004A4 01BE FE5B             7      CP  05BH        ;_PARSE パス名の解析
-0004A6 01C0 2804            12      JR  Z,BDOS8
-0004A8 01C2 FE5E             7      CP  05EH        ;_WPATH パス文字列全体の獲得
-0004AA 01C4 201E            12      JR  NZ,BDOS6
-       01C6                     BDOS8:
-0004AC 01C6 3A62F6          13      LD  A,(DE_MEM_SIZE)
-0004AF 01C9 2819            12      JR  Z,BDOS6
-0004B1 01CB C5              11      PUSH    BC
-0004B2 01CC 011FF4          10      LD  BC,ALT_MEM
-0004B5 01CF ED42            15      SBC HL,BC       ;CF=0のハズ
-0004B7 01D1 ED4BE1F4        20      LD  BC,(SAVE_DE)
-0004BB 01D5 09              11      ADD HL,BC
-0004BC 01D6 EB               4      EX  DE,HL
-0004BD 01D7 011FF4          10      LD  BC,ALT_MEM
-0004C0 01DA A7               4      AND A       ;念のためにCF=0にする
-0004C1 01DB ED42            15      SBC HL,BC
-0004C3 01DD ED4BE1F4        20      LD  BC,(SAVE_DE)
-0004C7 01E1 09              11      ADD HL,BC
-0004C8 01E2 EB               4      EX  DE,HL
-0004C9 01E3 C1              10      POP BC
-       01E4                     BDOS6:
-0004CA 01E4 F1              10      POP AF
-0004CB 01E5 ED7BB1F6        20      LD  SP,(SAVSTK)
-0004CF 01E9 C9              10      RET
+000466 0157 F5              11      PUSH    AF
+000467 0158 3ADFF4          13      LD  A,(SAVE_C)
+00046A 015B FE1B             7      CP  01BH            ;アロケーション情報の獲得
+00046C 015D 2823            12      JR  Z,BDOS4IX
+00046E 015F FE6F             7      CP  06FH            ;MSX-DOSのバージョン番号の獲得
+000470 0161 281F            12      JR  Z,BDOS4IX
+000472 0163 DD2AE5F4        20      LD  IX,(SAVE_IX)
+000476 0167 FD2AE7F4        20      LD  IY,(SAVE_IY)
+00047A 016B 3AE0F4          13      LD  A,(IS_SAVE_IX_VAUE)     ;最初のエントリ検索 + 次のエントリ検索
+00047D 016E B7               4      OR  A
+00047E 016F 2811            12      JR  Z,BDOS4IX
+000480 0171 C5              11      PUSH    BC
+000481 0172 D5              11      PUSH    DE
+000482 0173 E5              11      PUSH    HL
+000483 0174 DDE5            15      PUSH    IX
+000485 0176 D1              10      POP DE
+000486 0177 215FF4          10      LD  HL,ALT_MEM2
+000489 017A 014000          10      LD  BC,64
+00048C 017D EDB0                    LDIR
+00048E 017F E1              10      POP HL
+00048F 0180 D1              10      POP DE
+000490 0181 C1              10      POP BC
+       0182                     BDOS4IX:
+000491 0182 3A62F6          13      LD  A,(DE_MEM_SIZE)
+000494 0185 B7               4      OR  A
+000495 0186 2812            12      JR  Z,BDOS4
+000497 0188 C5              11      PUSH    BC
+000498 0189 D5              11      PUSH    DE
+000499 018A E5              11      PUSH    HL
+00049A 018B 4F               4      LD  C,A
+00049B 018C 0600             7      LD  B,0
+00049D 018E 211FF4          10      LD  HL,ALT_MEM
+0004A0 0191 ED5BE1F4        20      LD  DE,(SAVE_DE)
+0004A4 0195 EDB0                    LDIR
+0004A6 0197 E1              10      POP HL
+0004A7 0198 D1              10      POP DE
+0004A8 0199 C1              10      POP BC
+       019A                     BDOS4:
+0004A9 019A 3AE4F4          13      LD  A,(SAVE_HL+1)
+0004AC 019D B7               4      OR  A
+0004AD 019E 2815            12      JR  Z,BDOS5
+0004AF 01A0 C5              11      PUSH    BC
+0004B0 01A1 D5              11      PUSH    DE
+0004B1 01A2 E5              11      PUSH    HL
+0004B2 01A3 010B00          10      LD  BC,11
+0004B5 01A6 219FF4          10      LD  HL,ALT_MEM3
+0004B8 01A9 ED5BE3F4        20      LD  DE,(SAVE_HL)
+0004BC 01AD EDB0                    LDIR
+0004BE 01AF E1              10      POP HL
+0004BF 01B0 D1              10      POP DE
+0004C0 01B1 C1              10      POP BC
+0004C1 01B2 2AE3F4          16      LD  HL,(SAVE_HL)
+       01B5                     BDOS5:
+0004C4 01B5 3ADFF4          13      LD  A,(SAVE_C)
+0004C7 01B8 FE6F             7      CP  06FH        ;_DOSVER MSX-DOSのバージョン番号の獲得
+0004C9 01BA 2013            12      JR  NZ,BDOS7
+0004CB 01BC 04               4      INC B
+0004CC 01BD 05               4      DEC B
+0004CD 01BE 2802            12      JR  Z,S6F_1
+0004CF 01C0 59               4      LD  E,C     ;DOS2の場合
+0004D0 01C1 50               4      LD  D,B     ;MSXDOS2.SYSのバージョンをカーネルに合わす
+       01C2                     S6F_1:
+0004D1 01C2 DD25            10      DEC IXH     ;NEXTOR判別
+0004D3 01C4 2807            12      JR  Z,NEXTOR
+0004D5 01C6 DD21EDEC        14      LD  IX,0ECEDH   ;似非DOS判別用(INC IXがあるのでIXが0EDEDHになる)
+0004D9 01CA 212800          10      LD  HL,VER_BCD  ;NEXTORじゃない場合はHLに似非DOSのバージョンが返る
+       01CD                     NEXTOR:
+0004DC 01CD DD24            10      INC IXH
+       01CF                     BDOS7:
+0004DE 01CF 3A62F6          13      LD  A,(DE_MEM_SIZE)
+0004E1 01D2 B7               4      OR  A
+0004E2 01D3 2826            12      JR  Z,BDOS6
+0004E4 01D5 3ADFF4          13      LD  A,(SAVE_C)
+0004E7 01D8 FE5B             7      CP  05BH
+0004E9 01DA 2808            12      JR  Z,BDOS8
+0004EB 01DC FE5E             7      CP  05EH
+0004ED 01DE 2804            12      JR  Z,BDOS8
+0004EF 01E0 FE5C             7      CP  05CH
+0004F1 01E2 2017            12      JR  NZ,BDOS6
+       01E4                     BDOS8:
+0004F3 01E4 C5              11      PUSH    BC
+0004F4 01E5 E5              11      PUSH    HL
+0004F5 01E6 2AE1F4          16      LD  HL,(SAVE_DE)
+0004F8 01E9 011FF4          10      LD  BC,ALT_MEM
+0004FB 01EC A7               4      AND A
+0004FC 01ED ED42            15      SBC HL,BC
+0004FE 01EF 44               4      LD  B,H
+0004FF 01F0 4D               4      LD  C,L
+000500 01F1 E1              10      POP HL
+000501 01F2 EB               4      EX  DE,HL
+000502 01F3 09              11      ADD HL,BC
+000503 01F4 EB               4      EX  DE,HL
+000504 01F5 FE5C             7      CP  05CH
+000506 01F7 2801            12      JR  Z,BDOS8E
+000508 01F9 09              11      ADD HL,BC
+       01FA                     BDOS8E:
+000509 01FA C1              10      POP BC
+       01FB                     BDOS6:
+00050A 01FB F1              10      POP AF
+00050B 01FC ED7BB1F6        20      LD  SP,(SAVSTK)
+00050F 0200 C9              10      RET
                                 
-       01EA                     CONST1:
-0004D0 01EA 0E0B             7      LD  C,0BH
-0004D2 01EC C30500          10      JP  SYSTEM
-       01EF                     CONIN1:
-0004D5 01EF 0E07             7      LD  C,7
-0004D7 01F1 C30500          10      JP  SYSTEM
-       01F4                     CONOUT1:
-0004DA 01F4 59               4      LD  E,C
-0004DB 01F5 0E02             7      LD  C,2
-0004DD 01F7 C30500          10      JP  SYSTEM
+       0201                     CONST1:
+000510 0201 0E0B             7      LD  C,0BH
+000512 0203 C30500          10      JP  SYSTEM
+       0206                     CONIN1:
+000515 0206 0E07             7      LD  C,7
+000517 0208 C30500          10      JP  SYSTEM
+       020B                     CONOUT1:
+00051A 020B 59               4      LD  E,C
+00051B 020C 0E02             7      LD  C,2
+00051D 020E C30500          10      JP  SYSTEM
                                 
-       01FA                     _SYS09:     ;_STROUT 文字列出力
-0004E0 01FA 1A               7      LD  A,(DE)
-0004E1 01FB 13               6      INC DE
-0004E2 01FC FE24             7      CP  '$'
-0004E4 01FE 280A            12      JR  Z,S09X1
-0004E6 0200 D5              11      PUSH    DE
-0004E7 0201 0E02             7      LD  C,2
-0004E9 0203 5F               4      LD  E,A
-0004EA 0204 CD7DF3          17      CALL    BDOS
-0004ED 0207 D1              10      POP DE
-0004EE 0208 18F0            12      JR  _SYS09
+       0211                     _SYS09:     ;_STROUT 文字列出力
+000520 0211 1A               7      LD  A,(DE)
+000521 0212 13               6      INC DE
+000522 0213 FE24             7      CP  '$'
+000524 0215 280A            12      JR  Z,S09X1
+000526 0217 D5              11      PUSH    DE
+000527 0218 0E02             7      LD  C,2
+000529 021A 5F               4      LD  E,A
+00052A 021B CD7DF3          17      CALL    BDOS
+00052D 021E D1              10      POP DE
+00052E 021F 18F0            12      JR  _SYS09
                                 
-       020A                     S09X1:
-0004F0 020A ED7BB1F6        20      LD  SP,(SAVSTK)
-0004F4 020E DD2AE5F4        20      LD  IX,(SAVE_IX)
-0004F8 0212 FD2AE7F4        20      LD  IY,(SAVE_IY)
-0004FC 0216 C9              10      RET
+       0221                     S09X1:
+000530 0221 ED7BB1F6        20      LD  SP,(SAVSTK)
+000534 0225 DD2AE5F4        20      LD  IX,(SAVE_IX)
+000538 0229 FD2AE7F4        20      LD  IY,(SAVE_IY)
+00053C 022D C9              10      RET
                                 
-       0217                     RDABS:
-0004FD 0217 3AB6F6          13      LD  A,(_DTA+1)
-000500 021A 87               4      ADD A,A
-000501 021B DA4301          10      JP  C,BDOS_EXEC
-       021D                     BDOS_EXEC_SWC1  EQU $-1
+       022E                     _BUFIN:
+00053D 022E 1A               7      LD  A,(DE)
+00053E 022F 4F               4      LD  C,A
+00053F 0230 0600             7      LD  B,0
+000541 0232 03               6      INC BC
+000542 0233 03               6      INC BC
+000543 0234 D5              11      PUSH    DE
+000544 0235 C5              11      PUSH    BC
+000545 0236 EB               4      EX  DE,HL
+000546 0237 1109FE          10      LD  DE,TERM-0200H
+       0239                     BUF512_SWC5 EQU $-1
+000549 023A D5              11      PUSH    DE
+00054A 023B EDB0                    LDIR
+00054C 023D D1              10      POP DE
+00054D 023E D5              11      PUSH    DE
+00054E 023F 0E0A             7      LD  C,0AH
+000550 0241 CD7DF3          17      CALL    BDOS
+000553 0244 E1              10      POP HL
+000554 0245 C1              10      POP BC
+000555 0246 D1              10      POP DE
+000556 0247 EDB0                    LDIR
+000558 0249 18D6            12      JR  S09X1
                                 
-000504 021E D5              11      PUSH    DE
-000505 021F E5              11      PUSH    HL
-000506 0220 1109FE          10      LD  DE,TERM-0200H
-       0222                     BUF512_SWC1 EQU $-1
-000509 0223 0E1A             7      LD  C,01AH      ;_SETDTA
-00050B 0225 CD7DF3          17      CALL    BDOS
-00050E 0228 E1              10      POP HL
-00050F 0229 D1              10      POP DE
+       024B                     _ENV:           ;_GENV,_SENV,_FENV ページ1の引数を退避
+00055A 024B 22E3F4          16      LD  (SAVE_HL),HL
+00055D 024E ED53E1F4        20      LD  (SAVE_DE),DE
+000561 0252 C5              11      PUSH    BC
+000562 0253 1109FE          10      LD  DE,TERM-0200H
+       0255                     BUF512_SWC6 EQU $-1
+000565 0256 D5              11      PUSH    DE
+000566 0257 010001          10      LD  BC,256
+000569 025A EDB0                    LDIR            ;HLの256バイト → 前半
+00056B 025C 2AE1F4          16      LD  HL,(SAVE_DE)
+00056E 025F D5              11      PUSH    DE
+00056F 0260 010001          10      LD  BC,256
+000572 0263 EDB0                    LDIR            ;DEの256バイト → 後半
+000574 0265 D1              10      POP DE      ;DE=後半
+000575 0266 E1              10      POP HL      ;HL=前半
+000576 0267 C1              10      POP BC
+000577 0268 79               4      LD  A,C
+000578 0269 FE6C             7      CP  06CH
+00057A 026B 2816            12      JR  Z,ENV_SET
+00057C 026D 380C            12      JR  C,ENV_GET
+00057E 026F E5              11      PUSH    HL      ;_FENV: 書き戻し元
+00057F 0270 ED5BE3F4        20      LD  DE,(SAVE_HL)
+000583 0274 D5              11      PUSH    DE      ;書き戻し先
+000584 0275 ED5BE1F4        20      LD  DE,(SAVE_DE)    ;DEは番号なので元の値
+000588 0279 180C            12      JR  ENV_CALL
+       027B                     ENV_GET:
+00058A 027B D5              11      PUSH    DE      ;_GENV: 書き戻し元
+00058B 027C E5              11      PUSH    HL
+00058C 027D 2AE1F4          16      LD  HL,(SAVE_DE)
+00058F 0280 E3              19      EX  (SP),HL     ;書き戻し先を積んでHLを戻す
+000590 0281 1804            12      JR  ENV_CALL
+       0283                     ENV_SET:
+000592 0283 E5              11      PUSH    HL
+000593 0284 E5              11      PUSH    HL
+000594 0285 0600             7      LD  B,0     ;_SENV: 書き戻さない
+       0287                     ENV_CALL:
+000596 0287 C5              11      PUSH    BC
+000597 0288 CD7DF3          17      CALL    BDOS
+00059A 028B C1              10      POP BC      ;B=バッファサイズ
+00059B 028C D1              10      POP DE
+00059C 028D E1              10      POP HL
+00059D 028E 48               4      LD  C,B
+00059E 028F 0600             7      LD  B,0
+0005A0 0291 0C               4      INC C
+0005A1 0292 0D               4      DEC C
+0005A2 0293 2802            12      JR  Z,ENV_END   ;0バイトならLDIRしない
+0005A4 0295 EDB0                    LDIR
+       0297                     ENV_END:
+0005A6 0297 2AE3F4          16      LD  HL,(SAVE_HL)
+0005A9 029A ED5BE1F4        20      LD  DE,(SAVE_DE)
+0005AD 029E 1881            12      JR  S09X1
                                 
-000510 022A ED4BB5F6        20      LD  BC,(_DTA)
-       022E                     RDABS1:
-000514 022E D5              11      PUSH    DE
-000515 022F E5              11      PUSH    HL
-000516 0230 C5              11      PUSH    BC
-000517 0231 2601             7      LD  H,1
-000519 0233 0E2F             7      LD  C,02FH      ;_RDABS
-00051B 0235 CD7DF3          17      CALL    BDOS
-00051E 0238 E1              10      POP HL      ;<=転送先
-00051F 0239 FEFF             7      CP  0FFH
-000521 023B 2814            12      JR  Z,RDABS_ERR
-000523 023D EB               4      EX  DE,HL
-000524 023E 2109FE          10      LD  HL,TERM-0200H
-       0240                     BUF512_SWC2 EQU $-1
-000527 0241 010002          10      LD  BC,512
-00052A 0244 EDB0                    LDIR
-00052C 0246 4B               4      LD  C,E
-00052D 0247 42               4      LD  B,D
-00052E 0248 E1              10      POP HL
-00052F 0249 D1              10      POP DE
-000530 024A 13               6      INC DE
-000531 024B 25               4      DEC H
-000532 024C 20E0            12      JR  NZ,RDABS1
-       024E                     WRABS_OK:
-000534 024E AF               4      XOR A
-       024F                     WRABS_ERR:
-000535 024F D5              11      PUSH    DE
-000536 0250 E5              11      PUSH    HL
-       0251                     RDABS_ERR:
-000537 0251 F5              11      PUSH    AF
-000538 0252 ED5BB5F6        20      LD  DE,(_DTA)
-00053C 0256 0E1A             7      LD  C,01AH      ;_SETDTA
-00053E 0258 CD7DF3          17      CALL    BDOS
-000541 025B F1              10      POP AF
-000542 025C E1              10      POP HL
-000543 025D D1              10      POP DE
-000544 025E ED7BB1F6        20      LD  SP,(SAVSTK)
-000548 0262 C9              10      RET
+       02A0                     RDABS:
+0005AF 02A0 3AB6F6          13      LD  A,(_DTA+1)
+0005B2 02A3 87               4      ADD A,A
+0005B3 02A4 DA5101          10      JP  C,BDOS_EXEC
+       02A6                     BDOS_EXEC_SWC1  EQU $-1
                                 
-       0263                     WRABS:
-000549 0263 3AB6F6          13      LD  A,(_DTA+1)
-00054C 0266 87               4      ADD A,A
-00054D 0267 DA4301          10      JP  C,BDOS_EXEC
-       0269                     BDOS_EXEC_SWC2  EQU $-1
-000550 026A D5              11      PUSH    DE
-000551 026B E5              11      PUSH    HL
-000552 026C 1109FE          10      LD  DE,TERM-0200H
-       026E                     BUF512_SWC3 EQU $-1
-000555 026F 0E1A             7      LD  C,01AH      ;_SETDTA
-000557 0271 CD7DF3          17      CALL    BDOS
-00055A 0274 E1              10      POP HL
-00055B 0275 D1              10      POP DE
+0005B6 02A7 D5              11      PUSH    DE
+0005B7 02A8 E5              11      PUSH    HL
+0005B8 02A9 1109FE          10      LD  DE,TERM-0200H
+       02AB                     BUF512_SWC1 EQU $-1
+0005BB 02AC 0E1A             7      LD  C,01AH      ;_SETDTA
+0005BD 02AE CD7DF3          17      CALL    BDOS
+0005C0 02B1 E1              10      POP HL
+0005C1 02B2 D1              10      POP DE
                                 
-00055C 0276 ED4BB5F6        20      LD  BC,(_DTA)
-       027A                     WRABS1:
-000560 027A D5              11      PUSH    DE
-000561 027B E5              11      PUSH    HL
-000562 027C 69               4      LD  L,C
-000563 027D 60               4      LD  H,B
-000564 027E 1109FE          10      LD  DE,TERM-0200H
-       0280                     BUF512_SWC4 EQU $-1
-000567 0281 010002          10      LD  BC,512
-00056A 0284 EDB0                    LDIR
-00056C 0286 E3              19      EX  (SP),HL
-00056D 0287 D1              10      POP DE
+0005C2 02B3 ED4BB5F6        20      LD  BC,(_DTA)
+       02B7                     RDABS1:
+0005C6 02B7 D5              11      PUSH    DE
+0005C7 02B8 E5              11      PUSH    HL
+0005C8 02B9 C5              11      PUSH    BC
+0005C9 02BA 2601             7      LD  H,1
+0005CB 02BC 0E2F             7      LD  C,02FH      ;_RDABS
+0005CD 02BE CD7DF3          17      CALL    BDOS
+0005D0 02C1 E1              10      POP HL      ;<=転送先
+0005D1 02C2 FEFF             7      CP  0FFH
+0005D3 02C4 2814            12      JR  Z,RDABS_ERR
+0005D5 02C6 EB               4      EX  DE,HL
+0005D6 02C7 2109FE          10      LD  HL,TERM-0200H
+       02C9                     BUF512_SWC2 EQU $-1
+0005D9 02CA 010002          10      LD  BC,512
+0005DC 02CD EDB0                    LDIR
+0005DE 02CF 4B               4      LD  C,E
+0005DF 02D0 42               4      LD  B,D
+0005E0 02D1 E1              10      POP HL
+0005E1 02D2 D1              10      POP DE
+0005E2 02D3 13               6      INC DE
+0005E3 02D4 25               4      DEC H
+0005E4 02D5 20E0            12      JR  NZ,RDABS1
+       02D7                     WRABS_OK:
+0005E6 02D7 AF               4      XOR A
+       02D8                     WRABS_ERR:
+0005E7 02D8 D5              11      PUSH    DE
+0005E8 02D9 E5              11      PUSH    HL
+       02DA                     RDABS_ERR:
+0005E9 02DA F5              11      PUSH    AF
+0005EA 02DB ED5BB5F6        20      LD  DE,(_DTA)
+0005EE 02DF 0E1A             7      LD  C,01AH      ;_SETDTA
+0005F0 02E1 CD7DF3          17      CALL    BDOS
+0005F3 02E4 F1              10      POP AF
+0005F4 02E5 E1              10      POP HL
+0005F5 02E6 D1              10      POP DE
+0005F6 02E7 ED7BB1F6        20      LD  SP,(SAVSTK)
+0005FA 02EB C9              10      RET
                                 
-00056E 0288 D5              11      PUSH    DE
-00056F 0289 E5              11      PUSH    HL
-000570 028A 2601             7      LD  H,1
-000572 028C 0E30             7      LD  C,030H      ;_WRABS
-000574 028E CD7DF3          17      CALL    BDOS
-000577 0291 E1              10      POP HL
-000578 0292 D1              10      POP DE
-000579 0293 C1              10      POP BC
-00057A 0294 FEFF             7      CP  0FFH
-00057C 0296 28B7            12      JR  Z,WRABS_ERR
-00057E 0298 13               6      INC DE
-00057F 0299 25               4      DEC H
-000580 029A 20DE            12      JR  NZ,WRABS1
-000582 029C 18B0            12      JR  WRABS_OK
+       02EC                     WRABS:
+0005FB 02EC 3AB6F6          13      LD  A,(_DTA+1)
+0005FE 02EF 87               4      ADD A,A
+0005FF 02F0 DA5101          10      JP  C,BDOS_EXEC
+       02F2                     BDOS_EXEC_SWC2  EQU $-1
+000602 02F3 D5              11      PUSH    DE
+000603 02F4 E5              11      PUSH    HL
+000604 02F5 1109FE          10      LD  DE,TERM-0200H
+       02F7                     BUF512_SWC3 EQU $-1
+000607 02F8 0E1A             7      LD  C,01AH      ;_SETDTA
+000609 02FA CD7DF3          17      CALL    BDOS
+00060C 02FD E1              10      POP HL
+00060D 02FE D1              10      POP DE
                                 
-       029E                     FCBCMD:
-000584 0684                         ORG $$+0100H    ;$DEPHASE
-       0684                     AT_COMMAND1:
-000584 029E                         ORG FCBCMD,AT_COMMAND1-0100H
-000584 029E 00434F4D4D414E44        DB  0,"COMMAND COM",0,0,0,0
+00060E 02FF ED4BB5F6        20      LD  BC,(_DTA)
+       0303                     WRABS1:
+000612 0303 D5              11      PUSH    DE
+000613 0304 E5              11      PUSH    HL
+000614 0305 69               4      LD  L,C
+000615 0306 60               4      LD  H,B
+000616 0307 1109FE          10      LD  DE,TERM-0200H
+       0309                     BUF512_SWC4 EQU $-1
+000619 030A 010002          10      LD  BC,512
+00061C 030D EDB0                    LDIR
+00061E 030F E3              19      EX  (SP),HL
+00061F 0310 D1              10      POP DE
+                                
+000620 0311 D5              11      PUSH    DE
+000621 0312 E5              11      PUSH    HL
+000622 0313 2601             7      LD  H,1
+000624 0315 0E30             7      LD  C,030H      ;_WRABS
+000626 0317 CD7DF3          17      CALL    BDOS
+000629 031A E1              10      POP HL
+00062A 031B D1              10      POP DE
+00062B 031C C1              10      POP BC
+00062C 031D FEFF             7      CP  0FFH
+00062E 031F 28B7            12      JR  Z,WRABS_ERR
+000630 0321 13               6      INC DE
+000631 0322 25               4      DEC H
+000632 0323 20DE            12      JR  NZ,WRABS1
+000634 0325 18B0            12      JR  WRABS_OK
+                                
+       0327                     FCBCMD:
+000636 0736                         ORG $$+0100H    ;$DEPHASE
+       0736                     AT_COMMAND1:
+000636 0327                         ORG FCBCMD,AT_COMMAND1-0100H
+000636 0327 00434F4D4D414E44        DB  0,"COMMAND COM",0,0,0,0
             20434F4D00000000    
                                 
-       02AE                     AT:
-000594 02AE                         DS  0300H-38-AT
-       02DA                     PROCESS:
-0005C0 02DA 00                      DB  0
-       02DB                     FCB_BAT:
-0005C1 02DB                         DS  37          ;バッチファイル用のFCB
+       0337                     AT:
+000646 0337                         DS  0400H-38-AT
+       03DA                     PROCESS:
+0006E9 03DA 00                      DB  0
+       03DB                     FCB_BAT:
+0006EA 03DB                         DS  37          ;バッチファイル用のFCB
                                 ;           下位1バイト0になるように
-       0300                     BOOT:
-0005E6 0300 C30F03          10      JP  WBOOT1
-       0303                     WBOOT:
-0005E9 0303 C30F03          10      JP  WBOOT1
-       0306                     CONST_:         ;(BDOS)コンソール直接入力
-0005EC 0306 C3EA01          10      JP  CONST1
-       0309                     CONIN:
-0005EF 0309 C3EF01          10      JP  CONIN1
-       030C                     CONOUT:
-0005F2 030C C3F401          10      JP  CONOUT1
+       0400                     BOOT:
+00070F 0400 C30F04          10      JP  WBOOT1
+       0403                     WBOOT:
+000712 0403 C30F04          10      JP  WBOOT1
+       0406                     CONST_:         ;(BDOS)コンソール直接入力
+000715 0406 C30102          10      JP  CONST1
+       0409                     CONIN:
+000718 0409 C30602          10      JP  CONIN1
+       040C                     CONOUT:
+00071B 040C C30B02          10      JP  CONOUT1
                                 
-       030F                     WBOOT1:
-0005F5 030F AF               4      XOR A
-       0310                     CBOOT:
-0005F6 0310 3263F6          13      LD  (SAVE_A),A
-0005F9 0313 ED7B0600        20      LD  SP,(SYSTEM+1)
-       0317                     RELOAD:
-0005FD 0317 219E02          10  FCBPAT: LD  HL,FCBCMD
-       031A                     DOS1RELOAD:
-       0700                     AT_DOS1RELOAD   EQU $$+0100H
-000600 031A 115C00          10      LD  DE,FCB1
-000603 031D 011000          10      LD  BC,16
-000606 0320 EDB0                    LDIR
+       040F                     WBOOT1:
+00071E 040F AF               4      XOR A
+       0410                     CBOOT:
+00071F 0410 3263F6          13      LD  (SAVE_A),A
+000722 0413 ED7B0600        20      LD  SP,(SYSTEM+1)
+       0417                     RELOAD:
+000726 0417 212703          10  FCBPAT: LD  HL,FCBCMD
+       041A                     DOS1RELOAD:
+       0829                     AT_DOS1RELOAD   EQU $$+0100H
+000729 041A 115C00          10      LD  DE,FCB1
+00072C 041D 011000          10      LD  BC,16
+00072F 0420 EDB0                    LDIR
                                 
-000608 0322 115C00          10      LD  DE,FCB1
-00060B 0325 0E0F             7      LD  C,00FH      ;(BDOS)_FOPEN ファイルオープン
-00060D 0327 CD7DF3          17      CALL    BDOS
-000610 032A B7               4      OR  A
-000611 032B 2031            12      JR  NZ,SHOW_ERROR
-000613 032D 210000          10      LD  HL,0
-000616 0330 227D00          16      LD  (FCB1+33),HL
-000619 0333 227F00          16      LD  (FCB1+35),HL
-00061C 0336 2C               4      INC L
-00061D 0337 226A00          16      LD  (FCB1+14),HL
+000731 0422 115C00          10      LD  DE,FCB1
+000734 0425 0E0F             7      LD  C,00FH      ;(BDOS)_FOPEN ファイルオープン
+000736 0427 CD7DF3          17      CALL    BDOS
+000739 042A B7               4      OR  A
+00073A 042B 2031            12      JR  NZ,SHOW_ERROR
+00073C 042D 210000          10      LD  HL,0
+00073F 0430 227D00          16      LD  (FCB1+33),HL
+000742 0433 227F00          16      LD  (FCB1+35),HL
+000745 0436 2C               4      INC L
+000746 0437 226A00          16      LD  (FCB1+14),HL
                                 
-000620 033A 110001          10      LD  DE,00100H
-000623 033D 0E1A             7      LD  C,01AH      ;(BDOS)DTAの設定
-000625 033F CD7DF3          17      CALL    BDOS
+000749 043A 110001          10      LD  DE,00100H
+00074C 043D 0E1A             7      LD  C,01AH      ;(BDOS)DTAの設定
+00074E 043F CD7DF3          17      CALL    BDOS
                                 
-000628 0342 115C00          10      LD  DE,FCB1
-00062B 0345 2100BF          10      LD  HL,0BF00H
-00062E 0348 0E27             7      LD  C,027H      ;(BDOS)ランダムブロックリード
-000630 034A CD7DF3          17      CALL    BDOS
-       034D                     READOK:
-000633 034D 7C               4      LD  A,H
-000634 034E B5               4      OR  L
-000635 034F 3A63F6          13      LD  A,(SAVE_A)
-000638 0352 328000          13      LD  (DTA1),A
-00063B 0355 210000          10      LD  HL,0
-00063E 0358 22AFF6          16      LD  (DEFAB),HL  ;DEFABの初期化
-000641 035B C20001          10      JP  NZ,0100H
-       035E                     SHOW_ERROR:
-000644 035E 116F03          10      LD  DE,ERROR
-000647 0361 0E09             7      LD  C,9
-000649 0363 CD7DF3          17      CALL    BDOS
-00064C 0366 0E08             7      LD  C,8
-00064E 0368 CD7DF3          17      CALL    BDOS
-000651 036B AF               4      XOR A
-000652 036C 24               4      INC H
-000653 036D 18A8            12      JR  RELOAD
+000751 0442 115C00          10      LD  DE,FCB1
+000754 0445 2100BF          10      LD  HL,0BF00H
+000757 0448 0E27             7      LD  C,027H      ;(BDOS)ランダムブロックリード
+000759 044A CD7DF3          17      CALL    BDOS
+       044D                     READOK:
+00075C 044D 7C               4      LD  A,H
+00075D 044E B5               4      OR  L
+00075E 044F 3A63F6          13      LD  A,(SAVE_A)
+000761 0452 328000          13      LD  (DTA1),A
+000764 0455 210000          10      LD  HL,0
+000767 0458 22AFF6          16      LD  (DEFAB),HL  ;DEFABの初期化
+00076A 045B C20001          10      JP  NZ,0100H
+       045E                     SHOW_ERROR:
+00076D 045E 116F04          10      LD  DE,ERROR
+000770 0461 0E09             7      LD  C,9
+000772 0463 CD7DF3          17      CALL    BDOS
+000775 0466 0E08             7      LD  C,8
+000777 0468 CD7DF3          17      CALL    BDOS
+00077A 046B AF               4      XOR A
+00077B 046C 24               4      INC H
+00077C 046D 18A8            12      JR  RELOAD
                                 
-       036F                     ERROR:
-000655 036F 0D0A496E73657274        DB  00DH,00AH,"Insert System disk$"
+       046F                     ERROR:
+00077E 046F 0D0A496E73657274        DB  00DH,00AH,"Insert System disk$"
             2053797374656D20    
             6469736B24          
                                 
-       0384                     MAIN_END:
-00066A 076A                         ORG $$+0100H    ;$DEPHASE
-       076A                     AT_DOS2RELOAD:
-00066A 031A                         ORG DOS1RELOAD,AT_DOS2RELOAD-0100H
-       031A                     DOS2RELOAD:
-00066A 031A 23               6      INC HL      ;HLは"SHELL"のポインタ
-00066B 031B 111FF4          10      LD  DE,ALT_MEM
-00066E 031E 0640             7      LD  B,64
-000670 0320 0E6B             7      LD  C,06BH      ;_GENV 環境変数の獲得
-000672 0322 CD7DF3          17      CALL    BDOS
-000675 0325 111FF4          10      LD  DE,ALT_MEM
-000678 0328 AF               4      XOR A
-000679 0329 0E43             7      LD  C,043H      ;_OPEN ファイルハンドルのオープン
-00067B 032B CD7DF3          17      CALL    BDOS
-00067E 032E B7               4      OR  A
-00067F 032F 202D            12      JR  NZ,SHOW_ERROR
-000681 0331 C5              11      PUSH    BC
-000682 0332 110001          10      LD  DE,00100H
-000685 0335 2100BF          10      LD  HL,0BF00H
-000688 0338 0E48             7      LD  C,48H       ;_READ ファイルハンドルからの読み出し
-00068A 033A CD7DF3          17      CALL    BDOS
-00068D 033D C1              10      POP BC
-00068E 033E B7               4      OR  A
-00068F 033F 201D            12      JR  NZ,SHOW_ERROR
-000691 0341 E5              11      PUSH    HL
-000692 0342 0E45             7      LD  C,45H       ;_CLOSE ファイルハンドルのクローズ
-000694 0344 CD7DF3          17      CALL    BDOS
-000697 0347 E1              10      POP HL
-000698 0348 1803            12      JR  READOK
-       034A                     DOS2RELOAD_:
-00069A 079A                         ORG $$+0100H    ;$DEPHASE
+       0484                     MAIN_END:
+000793 0893                         ORG $$+0100H    ;$DEPHASE
+       0893                     AT_DOS2RELOAD:
+000793 041A                         ORG DOS1RELOAD,AT_DOS2RELOAD-0100H
+       041A                     DOS2RELOAD:
+000793 041A 23               6      INC HL      ;HLは"SHELL"のポインタ
+000794 041B 111FF4          10      LD  DE,ALT_MEM
+000797 041E 0640             7      LD  B,64
+000799 0420 0E6B             7      LD  C,06BH      ;_GENV 環境変数の獲得
+00079B 0422 CD7DF3          17      CALL    BDOS
+00079E 0425 111FF4          10      LD  DE,ALT_MEM
+0007A1 0428 AF               4      XOR A
+0007A2 0429 0E43             7      LD  C,043H      ;_OPEN ファイルハンドルのオープン
+0007A4 042B CD7DF3          17      CALL    BDOS
+0007A7 042E B7               4      OR  A
+0007A8 042F 202D            12      JR  NZ,SHOW_ERROR
+0007AA 0431 C5              11      PUSH    BC
+0007AB 0432 110001          10      LD  DE,00100H
+0007AE 0435 2100BF          10      LD  HL,0BF00H
+0007B1 0438 0E48             7      LD  C,48H       ;_READ ファイルハンドルからの読み出し
+0007B3 043A CD7DF3          17      CALL    BDOS
+0007B6 043D C1              10      POP BC
+0007B7 043E B7               4      OR  A
+0007B8 043F 201D            12      JR  NZ,SHOW_ERROR
+0007BA 0441 E5              11      PUSH    HL
+0007BB 0442 0E45             7      LD  C,45H       ;_CLOSE ファイルハンドルのクローズ
+0007BD 0444 CD7DF3          17      CALL    BDOS
+0007C0 0447 E1              10      POP HL
+0007C1 0448 1803            12      JR  READOK
+       044A                     DOS2RELOAD_:
+0007C3 08C3                         ORG $$+0100H    ;$DEPHASE
 [EOF:DOS.ASM:UTF_8]
